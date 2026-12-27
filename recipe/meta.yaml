@@ -118,8 +118,8 @@ requirements:
     - numpy                                  # [build_platform != target_platform]
     - libprotobuf                            # [build_platform != target_platform]
     - qt6-main                               # [build_platform != target_platform and qt_version == 6]
-    # pkg-config is required to find ffpmeg
-    - pkg-config
+    # pkgconf is required to find ffpmeg
+    - pkgconf
     - cmake
     - ninja
     - libgomp                        # [linux]
@@ -180,7 +180,7 @@ test:
   requires:
     - {{ compiler('c') }}
     - {{ compiler('cxx') }}
-    - pkg-config                      # [not win]
+    - pkgconf                         # [not win]
     # Test with the two currently supported lapack implementatons.
     # Only a single (python_min) build now happens, so split the backends
     # across platforms instead of across python versions.
