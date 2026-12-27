@@ -21,7 +21,7 @@
 {% set version = "5.1.0" %}
 {% set major_version = version.split('.')[0] %}
 
-{% set build = 1 %}
+{% set build = 2 %}
 
 # Windows python >= 3.15 is NOT built from the abi3 build. conda-forge python
 # 3.15 moved site-packages on Windows from Lib/site-packages to
@@ -254,6 +254,9 @@ outputs:
         - Lib/site-packages/opencv_python_headless-{{ version }}.dist-info/**/*    # [win]
   - name: opencv
     build:
+      # see py-opencv
+      force_use_keys:
+        - hdf5
       python_version_independent: true  # [is_abi3 and not (win and py >= 315)]
       string: headless_{{ pytag }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [qt_version == "none"]
       string: qt{{ qt_version }}_{{ pytag }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [qt_version != "none"]
@@ -271,6 +274,11 @@ outputs:
     # installable on every later python; python-abi3 supplies the
     # `cpython >={{ python_min }}` lower bound (and excludes free-threading).
     build:
+      # Only the exact libopencv pin depends on hdf5, and that isn't part of the
+      # hash: without this, the builds for the hdf5 variants have the same name
+      # and overwrite each other.
+      force_use_keys:
+        - hdf5
       python_version_independent: true  # [is_abi3 and not (win and py >= 315)]
       string: headless_{{ pytag }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [qt_version == "none"]
       string: qt{{ qt_version }}_{{ pytag }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [qt_version != "none"]
