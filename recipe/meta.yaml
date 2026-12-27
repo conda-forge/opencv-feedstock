@@ -21,7 +21,7 @@
 {% set version = "5.1.0" %}
 {% set major_version = version.split('.')[0] %}
 
-{% set build = 2 %}
+{% set build = 3 %}
 
 # Windows python >= 3.15 is NOT built from the abi3 build. conda-forge python
 # 3.15 moved site-packages on Windows from Lib/site-packages to
@@ -199,6 +199,8 @@ test:
     # In OpenCV 5.0 calib3d -> calib, features2d -> features; aruco was merged
     # into objdetect and mcc was removed. geometry/ptcloud/signal/xstereo are new.
     {% set opencv_libs = ["alphamat", "bgsegm", "calib", "ccalib", "core", "datasets", "dnn", "dnn_objdetect", "dnn_superres", "dpm", "face", "features", "flann", "freetype", "fuzzy", "gapi", "geometry", "hfs", "highgui", "img_hash", "imgcodecs", "imgproc", "intensity_transform", "line_descriptor", "ml", "objdetect", "optflow", "phase_unwrapping", "photo", "plot", "ptcloud", "quality", "rapid", "reg", "rgbd", "saliency", "shape", "signal", "stereo", "stitching", "structured_light", "superres", "surface_matching", "text", "tracking", "video", "videoio", "videostab", "wechat_qrcode", "xfeatures2d", "ximgproc", "xobjdetect", "xphoto", "xstereo"] %}
+    # https://github.com/conda-forge/cmake-feedstock/issues/230
+    - find $PREFIX/bin -type f -links +1 -exec sh -c 'cp -p "$1" "$1.tmp" && mv -f "$1.tmp" "$1"' _ {} \;  # [osx]
     - export MACOSX_DEPLOYMENT_TARGET={{ MACOSX_DEPLOYMENT_TARGET }}          # [osx]
     # hmaarrfk - 2024/10
     # Need to specify a default value for CONDA_BUILD_SYSROOT
