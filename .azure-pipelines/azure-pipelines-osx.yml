@@ -11,7 +11,7 @@ jobs:
       osx_64_hdf51.14.6is_python_mintruepython3.11.____cpythonqt_version6:
         CONFIG: osx_64_hdf51.14.6is_python_mintruepython3.11.____cpythonqt_version6
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
+        build_workspace_dir: /opt/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
@@ -21,7 +21,7 @@ jobs:
       osx_64_hdf51.14.6is_python_mintruepython3.11.____cpythonqt_versionnone:
         CONFIG: osx_64_hdf51.14.6is_python_mintruepython3.11.____cpythonqt_versionnone
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
+        build_workspace_dir: /opt/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
@@ -31,7 +31,7 @@ jobs:
       osx_64_hdf52is_python_mintruepython3.11.____cpythonqt_version6:
         CONFIG: osx_64_hdf52is_python_mintruepython3.11.____cpythonqt_version6
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
+        build_workspace_dir: /opt/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
@@ -41,53 +41,13 @@ jobs:
       osx_64_hdf52is_python_mintruepython3.11.____cpythonqt_versionnone:
         CONFIG: osx_64_hdf52is_python_mintruepython3.11.____cpythonqt_versionnone
         UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
+        build_workspace_dir: /opt/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
         store_build_artifacts: false
         tools_install_dir: ~/miniforge3
         vm_image: macOS-15
-      osx_arm64_hdf51.14.6is_python_mintruepython3.11.____cpythonqt_version6:
-        CONFIG: osx_arm64_hdf51.14.6is_python_mintruepython3.11.____cpythonqt_version6
-        UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: false
-        tools_install_dir: ~/miniforge3
-        vm_image: macOS-15-arm64
-      osx_arm64_hdf51.14.6is_python_mintruepython3.11.____cpythonqt_versionnone:
-        CONFIG: osx_arm64_hdf51.14.6is_python_mintruepython3.11.____cpythonqt_versionnone
-        UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: false
-        tools_install_dir: ~/miniforge3
-        vm_image: macOS-15-arm64
-      osx_arm64_hdf52is_python_mintruepython3.11.____cpythonqt_version6:
-        CONFIG: osx_arm64_hdf52is_python_mintruepython3.11.____cpythonqt_version6
-        UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: false
-        tools_install_dir: ~/miniforge3
-        vm_image: macOS-15-arm64
-      osx_arm64_hdf52is_python_mintruepython3.11.____cpythonqt_versionnone:
-        CONFIG: osx_arm64_hdf52is_python_mintruepython3.11.____cpythonqt_versionnone
-        UPLOAD_PACKAGES: 'True'
-        build_workspace_dir: ~/miniforge3/conda-bld
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: false
-        tools_install_dir: ~/miniforge3
-        vm_image: macOS-15-arm64
   timeoutInMinutes: 360
   variables:
   - group: anaconda-org
