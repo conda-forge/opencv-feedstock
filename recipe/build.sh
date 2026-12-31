@@ -1,6 +1,11 @@
 #!/bin/bash
 set -ex
 
+# https://github.com/conda-forge/cmake-feedstock/issues/230
+if [[ "$(uname)" == "Darwin" ]]; then
+    find "${BUILD_PREFIX}"/bin -type f -links +1 -exec sh -c 'cp -p "$1" "$1.tmp" && mv -f "$1.tmp" "$1"' _ {} \;
+fi
+
 V4L="1"
 OPENVINO="1"
 
